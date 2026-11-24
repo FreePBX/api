@@ -14,7 +14,7 @@ abstract class ApiBase {
 	}
 
 	public function setAllowedScopes($scopes) {
-		$this->validScopes = $scopes;
+		$this->validScopes = is_array($scopes) ? $scopes : [];
 	}
 
 	protected function checkAllReadScope() {
