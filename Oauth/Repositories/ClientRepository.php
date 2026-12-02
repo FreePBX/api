@@ -15,7 +15,6 @@ class ClientRepository implements ClientRepositoryInterface {
 		if(empty($application)) {
 		 	return;
 		}
-		$application['redirect_uri'] = 'http://my.example.com/your-redirect-url/';
 		// if($grantType !== "refresh_token" && $application['grant_type'] !== $grantType) {
 		// 	return;
 		// }
