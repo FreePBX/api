@@ -52,7 +52,7 @@ class Applications {
 			":algo" => $this->secretHashAlgo,
 			":allowed_scopes" => $allowed_scopes
 		]);
-		return ["client_id" => $client_id, "owner" => $ownerid, "type" => $type, "client_secret" => $client_secret, "id" => $this->database->lastInsertId(), "name" => $name, "description" => $description, "allowed_scopes" => $allowed_scopes];
+		return ["client_id" => $client_id, "owner" => $ownerid, "type" => $type, "client_secret" => $client_secret, "id" => $this->database->lastInsertId(), "name" => $name, "description" => $description, "allowed_scopes" => $allowed_scopes,"redirect_uri" => $redirect];
 	}
 
 	public function getAll() {

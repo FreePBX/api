@@ -458,13 +458,13 @@ class Api extends \FreePBX_Helpers implements \BMO {
 		$devApplication = $this->getConfig("devApplication");
 		if (empty($devApplication['clientId']) || empty($devApplication['clientSecret']) || empty($this->applications->getByClientId($devApplication['clientId']))) {
 			$application = $this->applications->add(null, 'client_credentials', 'GQL Developer Explorer', 'Used for the GraphQL Documentation and GraphQL Explorer tabs');
-
 			$devApplication = [
 				"clientId"     => $application['client_id'],
 				'clientSecret' => $application['client_secret']
 			];
 		}
-
+		$storedApplication = $this->applications->getByClientId($devApplication['clientId']);
+		$devApplication['redirectUri'] = $storedApplication['redirect_uri'] ?? null;
 		//TODO: need to figure out a way to validate tokens
 		if (empty($devApplication['accessToken']) || empty($this->accessTokens->get($devApplication['accessToken']['access_token'])) || time() > $devApplication['accessToken']['expires'] || $scope !== $devApplication['accessToken']['scope']) {
 			$provider = new \League\OAuth2\Client\Provider\GenericProvider([
@@ -472,7 +472,7 @@ class Api extends \FreePBX_Helpers implements \BMO {
 				// The client ID assigned to you by the provider
 				'clientSecret'            => $devApplication['clientSecret'],
 				// The client password assigned to you by the provider
-				'redirectUri'             => 'http://my.example.com/your-redirect-url/',
+				'redirectUri'             => $devApplication['redirectUri'],
 				'urlAuthorize'            => $host . '/admin/api/api/authorize',
 				'urlAccessToken'          => $host . '/admin/api/api/token',
 				'urlResourceOwnerDetails' => $host . '/admin/api/api/resource',
