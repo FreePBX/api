@@ -11,6 +11,7 @@
 		<api>API</api>
 	</menuitems>
 	<changelog>
+		*17.0.11* FREEI-3482 Changes done for fixing browser client cred issue
 		*17.0.11* FREEI-3343 Authenticated Privilege Escalation Error in REST API Allows Users to Access Additional Scopes
 		*17.0.11* FREEI-3366 Changes for fixing XSS in fax settings
 		*17.0.10* FREEI-3371 authorization api crash resolved 
